@@ -28,6 +28,8 @@ Configured networks:
 | Stable Pool oracle factory                    | [`20261021-stable-pool-oracle`](./tasks/20261021-stable-pool-oracle)                 |
 | Gyro E-CLP oracle factory                     | [`20261021-gyro-eclp-oracle`](./tasks/20261021-gyro-eclp-oracle)                     |
 | Updatable Rate Provider factory               | [`20261126-updatable-rate-provider`](./tasks/20261126-updatable-rate-provider)       |
+| Aggregator Router                             | [`20261126-aggregator-router`](./tasks/20261126-aggregator-router)                   |
+| Aggregator Batch Router                       | [`20261126-aggregator-batch-router`](./tasks/20261126-aggregator-batch-router)       |
 
 ## Scripts
 
