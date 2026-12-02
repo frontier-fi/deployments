@@ -46,6 +46,12 @@
       "20261021-weighted-pool-oracle": {
         "WeightedLPOracleFactory": "0x5f3B2aEDF750372C784e2b5ab8A52Dc46273972d",
         "MockWeightedLPOracle": "0x33D1DA2285Ca09a8Ed9906cc7158fAd476329732"
+      },
+      "20261126-aggregator-batch-router": {
+        "AggregatorBatchRouter": "0x143326662A8D4F1dB8bf96f71163183954947430"
+      },
+      "20261126-aggregator-router": {
+        "AggregatorRouter": "0xDAB3183AC1F98B3caDDaE23087EC8e6dcd5D1E66"
       }
     }
   },
@@ -96,6 +102,12 @@
       "20261021-weighted-pool-oracle": {
         "WeightedLPOracleFactory": "0x5f3B2aEDF750372C784e2b5ab8A52Dc46273972d",
         "MockWeightedLPOracle": "0x33D1DA2285Ca09a8Ed9906cc7158fAd476329732"
+      },
+      "20261126-aggregator-batch-router": {
+        "AggregatorBatchRouter": "0x143326662A8D4F1dB8bf96f71163183954947430"
+      },
+      "20261126-aggregator-router": {
+        "AggregatorRouter": "0xDAB3183AC1F98B3caDDaE23087EC8e6dcd5D1E66"
       }
     }
   },
@@ -146,6 +158,12 @@
       "20261021-weighted-pool-oracle": {
         "WeightedLPOracleFactory": "0x5f3B2aEDF750372C784e2b5ab8A52Dc46273972d",
         "MockWeightedLPOracle": "0x33D1DA2285Ca09a8Ed9906cc7158fAd476329732"
+      },
+      "20261126-aggregator-batch-router": {
+        "AggregatorBatchRouter": "0x143326662A8D4F1dB8bf96f71163183954947430"
+      },
+      "20261126-aggregator-router": {
+        "AggregatorRouter": "0xDAB3183AC1F98B3caDDaE23087EC8e6dcd5D1E66"
       }
     }
   },
@@ -196,6 +214,12 @@
       "20261021-weighted-pool-oracle": {
         "WeightedLPOracleFactory": "0x5f3B2aEDF750372C784e2b5ab8A52Dc46273972d",
         "MockWeightedLPOracle": "0x33D1DA2285Ca09a8Ed9906cc7158fAd476329732"
+      },
+      "20261126-aggregator-batch-router": {
+        "AggregatorBatchRouter": "0x143326662A8D4F1dB8bf96f71163183954947430"
+      },
+      "20261126-aggregator-router": {
+        "AggregatorRouter": "0xDAB3183AC1F98B3caDDaE23087EC8e6dcd5D1E66"
       }
     }
   }

@@ -10,4 +10,8 @@ Bytecode is from [`36ff0058`](https://github.com/balancer/balancer-v3-monorepo/c
 
 ## Useful files
 
+- [Ethereum addresses](./output/ethereum.json)
+- [Base addresses](./output/base.json)
+- [Monad addresses](./output/monad.json)
+- [Sepolia addresses](./output/sepolia.json)
 - [`AggregatorBatchRouter` artifact](./artifact/AggregatorBatchRouter.json)
