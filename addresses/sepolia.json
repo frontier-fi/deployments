@@ -146,5 +146,23 @@
       }
     ],
     "status": "ACTIVE"
+  },
+  "20261126-aggregator-batch-router": {
+    "contracts": [
+      {
+        "name": "AggregatorBatchRouter",
+        "address": "0x143326662A8D4F1dB8bf96f71163183954947430"
+      }
+    ],
+    "status": "ACTIVE"
+  },
+  "20261126-aggregator-router": {
+    "contracts": [
+      {
+        "name": "AggregatorRouter",
+        "address": "0xDAB3183AC1F98B3caDDaE23087EC8e6dcd5D1E66"
+      }
+    ],
+    "status": "ACTIVE"
   }
 }

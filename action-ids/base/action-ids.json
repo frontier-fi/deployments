@@ -157,5 +157,15 @@
       "factoryOutput": "0x582A99997F4F7F69Ce2aBaF80829E5198Ecf532C",
       "actionIds": {}
     }
+  },
+  "20261126-aggregator-router": {
+    "AggregatorRouter": {
+      "actionIds": {}
+    }
+  },
+  "20261126-aggregator-batch-router": {
+    "AggregatorBatchRouter": {
+      "actionIds": {}
+    }
   }
 }
