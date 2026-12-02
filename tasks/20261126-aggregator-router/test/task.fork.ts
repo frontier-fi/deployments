@@ -84,6 +84,54 @@ describeForkTest('AggregatorRouter', 'sepolia', FORK_BLOCK, function () {
     ).to.changeTokenBalances(usdc, [alice.address, SEPOLIA_MULTICALL3], [expectedAmountOut, 0n]);
   });
 
+  it('refunds the unused WETH prepayment on an exact-out swap', async () => {
+    const alice = await getSigner();
+    const zero = await impersonate(ZERO_ADDRESS);
+    const { poolAddress, weth, usdc } = await initializeWethUsdcPool(alice, ethers.id('aggregator-exact-out'));
+    const exactAmountOut = ethers.parseUnits('1', 6);
+    const expectedAmountIn: bigint = await (
+      aggregatorRouter.connect(zero) as Contract
+    ).querySwapSingleTokenExactOut.staticCall(
+      poolAddress,
+      weth.target,
+      usdc.target,
+      exactAmountOut,
+      SEPOLIA_MULTICALL3,
+      '0x'
+    );
+    expect(expectedAmountIn).to.be.gt(0n);
+
+    const wethRefund = ethers.parseEther('0.1');
+    const maxAmountIn = expectedAmountIn + wethRefund;
+    const swapData = aggregatorRouter.interface.encodeFunctionData('swapSingleTokenExactOut', [
+      poolAddress,
+      weth.target,
+      usdc.target,
+      exactAmountOut,
+      maxAmountIn,
+      MAX_UINT48,
+      '0x',
+    ]);
+
+    const tx = await swapWithPrepaidWeth(alice, {
+      vault: input.Vault,
+      router: aggregatorRouter,
+      swapData,
+      amountIn: maxAmountIn,
+      tokenOut: usdc,
+      amountOut: exactAmountOut,
+      wethRefund,
+    });
+
+    await expect(tx).to.emit(weth, 'Transfer').withArgs(input.Vault, SEPOLIA_MULTICALL3, wethRefund);
+    await expect(tx).to.changeTokenBalances(
+      weth,
+      [input.Vault, alice.address, SEPOLIA_MULTICALL3],
+      [expectedAmountIn, wethRefund, 0n]
+    );
+    await expect(tx).to.changeTokenBalances(usdc, [alice.address, SEPOLIA_MULTICALL3], [exactAmountOut, 0n]);
+  });
+
   it('rolls back the Vault prepayment when the swap expires', async () => {
     const alice = await getSigner();
     const { poolAddress, weth, usdc } = await initializeWethUsdcPool(alice, ethers.id('aggregator-expired-swap'));

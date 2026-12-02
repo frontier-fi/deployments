@@ -28,7 +28,11 @@ const erc20Abi = [
   'function transfer(address to, uint256 amount) returns (bool)',
   'function balanceOf(address) view returns (uint256)',
 ];
-const wethAbi = [...erc20Abi, 'function deposit() payable'];
+const wethAbi = [
+  ...erc20Abi,
+  'function deposit() payable',
+  'event Transfer(address indexed from, address indexed to, uint256 amount)',
+];
 const wethInterface = new ethers.Interface(wethAbi);
 
 export async function initializeWethUsdcPool(
@@ -100,7 +104,16 @@ export async function swapWithPrepaidWeth(
     amountIn,
     tokenOut,
     amountOut,
-  }: { vault: string; router: Contract; swapData: string; amountIn: bigint; tokenOut: Contract; amountOut: bigint }
+    wethRefund = 0n,
+  }: {
+    vault: string;
+    router: Contract;
+    swapData: string;
+    amountIn: bigint;
+    tokenOut: Contract;
+    amountOut: bigint;
+    wethRefund?: bigint;
+  }
 ): Promise<ContractTransactionResponse> {
   const multicall = new Contract(
     SEPOLIA_MULTICALL3,
@@ -109,29 +122,35 @@ export async function swapWithPrepaidWeth(
     ],
     signer
   );
-  // Wrap and spend the supplied ETH in this transaction, then return the swap output to the signer.
-  return multicall.aggregate3Value(
-    [
-      {
-        target: wethAddress,
-        allowFailure: false,
-        value: amountIn,
-        callData: wethInterface.encodeFunctionData('deposit'),
-      },
-      {
-        target: wethAddress,
-        allowFailure: false,
-        value: 0n,
-        callData: wethInterface.encodeFunctionData('transfer', [vault, amountIn]),
-      },
-      { target: router.target, allowFailure: false, value: 0n, callData: swapData },
-      {
-        target: tokenOut.target,
-        allowFailure: false,
-        value: 0n,
-        callData: tokenOut.interface.encodeFunctionData('transfer', [signer.address, amountOut]),
-      },
-    ],
-    { value: amountIn }
-  );
+  // Wrap and prepay the supplied ETH, then forward the swap output and any expected refund in the same transaction.
+  const calls = [
+    {
+      target: wethAddress,
+      allowFailure: false,
+      value: amountIn,
+      callData: wethInterface.encodeFunctionData('deposit'),
+    },
+    {
+      target: wethAddress,
+      allowFailure: false,
+      value: 0n,
+      callData: wethInterface.encodeFunctionData('transfer', [vault, amountIn]),
+    },
+    { target: router.target, allowFailure: false, value: 0n, callData: swapData },
+    {
+      target: tokenOut.target,
+      allowFailure: false,
+      value: 0n,
+      callData: tokenOut.interface.encodeFunctionData('transfer', [signer.address, amountOut]),
+    },
+  ];
+  if (wethRefund > 0n) {
+    calls.push({
+      target: wethAddress,
+      allowFailure: false,
+      value: 0n,
+      callData: wethInterface.encodeFunctionData('transfer', [signer.address, wethRefund]),
+    });
+  }
+  return multicall.aggregate3Value(calls, { value: amountIn });
 }
