@@ -164,5 +164,18 @@
       }
     ],
     "status": "ACTIVE"
+  },
+  "20261126-updatable-rate-provider": {
+    "contracts": [
+      {
+        "name": "UpdatableRateProviderBalV3Factory",
+        "address": "0xD2d6f1006Dd97e4b6194e9Dcd2181a97B4B7be84"
+      },
+      {
+        "name": "MockUpdatableRateProviderBalV3",
+        "address": "0xd537E5Ee206EeaAFFB5bb84C40c1a8BC44Fd88B1"
+      }
+    ],
+    "status": "ACTIVE"
   }
 }
