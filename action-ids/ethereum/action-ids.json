@@ -167,5 +167,14 @@
     "AggregatorBatchRouter": {
       "actionIds": {}
     }
+  },
+  "20261126-updatable-rate-provider": {
+    "UpdatableRateProviderBalV3Factory": {
+      "actionIds": {}
+    },
+    "UpdatableRateProviderBalV3": {
+      "factoryOutput": "0xd537E5Ee206EeaAFFB5bb84C40c1a8BC44Fd88B1",
+      "actionIds": {}
+    }
   }
 }
