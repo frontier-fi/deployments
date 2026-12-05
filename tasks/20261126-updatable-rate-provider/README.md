@@ -6,5 +6,9 @@ Bytecode is from [`08c97d21`](https://github.com/gyrostable/dynamic-rateprovider
 
 ## Useful files
 
+- [Ethereum addresses](./output/ethereum.json)
+- [Base addresses](./output/base.json)
+- [Monad addresses](./output/monad.json)
+- [Sepolia addresses](./output/sepolia.json)
 - [`UpdatableRateProviderBalV3Factory` artifact](./artifact/UpdatableRateProviderBalV3Factory.json)
 - [`UpdatableRateProviderBalV3` artifact](./artifact/UpdatableRateProviderBalV3.json)
