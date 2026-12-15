@@ -30,6 +30,7 @@ Configured networks:
 | Updatable Rate Provider factory               | [`20261126-updatable-rate-provider`](./tasks/20261126-updatable-rate-provider)       |
 | Aggregator Router                             | [`20261126-aggregator-router`](./tasks/20261126-aggregator-router)                   |
 | Aggregator Batch Router                       | [`20261126-aggregator-batch-router`](./tasks/20261126-aggregator-batch-router)       |
+| Pool Swap Fee Helper                          | [`20261215-pool-swap-fee-helper`](./tasks/20261215-pool-swap-fee-helper)             |
 
 ## Scripts
 
