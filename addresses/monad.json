@@ -177,5 +177,14 @@
       }
     ],
     "status": "ACTIVE"
+  },
+  "20261215-pool-swap-fee-helper": {
+    "contracts": [
+      {
+        "name": "PoolSwapFeeHelper",
+        "address": "0x079c2D700a68B03E58cAEe63A8F9b3969bdFDf74"
+      }
+    ],
+    "status": "ACTIVE"
   }
 }

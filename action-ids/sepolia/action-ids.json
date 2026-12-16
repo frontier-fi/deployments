@@ -176,5 +176,22 @@
       "factoryOutput": "0xd537E5Ee206EeaAFFB5bb84C40c1a8BC44Fd88B1",
       "actionIds": {}
     }
+  },
+  "20261215-pool-swap-fee-helper": {
+    "PoolSwapFeeHelper": {
+      "actionIds": {
+        "acceptOwnership()": "0x3e1fec2ad69a54eed6ff2ba3871b8eabd5a4aa404b7ed73428dfa25fa96ba7d0",
+        "addPoolsToSet(uint256,address[])": "0x0926fc32819e0e0a5d03347d3c0c82e95d8d46dedf2c5c3b6737bf690d53e6f7",
+        "createPoolSet(address)": "0x4320440fde015ecb25aec694650f6f3cdca543715dc027939f02a91faa9c9c2e",
+        "createPoolSet(address,address[])": "0x3ab50a045a38920885eca53ff193e9804b4327bd3159415e615324018b7b965d",
+        "destroyPoolSet(uint256)": "0xa159ed501fff676a09fb023d4a7666fb163835e02d1965823bd13059455825e2",
+        "forceTransferOwnership(address)": "0xdb7d1358992932dd766ac04c2a7d1793363670306b1e4e3aeb421c90f73ec57f",
+        "removePoolsFromSet(uint256,address[])": "0xc1f96cd3ea0c67a4743ed3689bc80c200c702635aae6793e98239d7a122c88fd",
+        "renounceOwnership()": "0xc85ac9c1e71045fb4dbfb7b79903eeb3c3360540d2c391fbc337088f144f7340",
+        "setStaticSwapFeePercentage(address,uint256)": "0xd3ff1c0a9cfdee2dfdbb66a2699d5c2b84fb1d2bc09540d5ad084d719acc5b47",
+        "transferOwnership(address)": "0x27c709c9e68ae58df332750d124b5cbad7fa2d99dfff7404562f1d955c1cf412",
+        "transferPoolSetOwnership(address)": "0xb563bd616e7198e1bb990bee5da4bc5b7b883971b670c999bf4ec9d426f04574"
+      }
+    }
   }
 }
