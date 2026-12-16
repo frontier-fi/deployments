@@ -10,4 +10,8 @@ Bytecode is from [`2a73ff06`](https://github.com/balancer/balancer-v3-monorepo/c
 
 ## Useful files
 
+- [Ethereum addresses](./output/ethereum.json)
+- [Base addresses](./output/base.json)
+- [Monad addresses](./output/monad.json)
+- [Sepolia addresses](./output/sepolia.json)
 - [`PoolSwapFeeHelper` artifact](./artifact/PoolSwapFeeHelper.json)
